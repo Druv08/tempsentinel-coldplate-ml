@@ -2,6 +2,7 @@
 
 Run from the repository root: py -3.13 -m streamlit run app/demo.py"""
 import ast
+import hashlib
 import json
 import os
 import sys
@@ -18,7 +19,7 @@ import predict
 TEST, TRAIN, OTHER = 'TEST (never seen in training)', 'TRAIN (seen during training)', 'VERIFICATION (not used for training)'
 ROW = {'U': 'upstream', 'M': 'middle', 'D': 'downstream'}
 COL = {'L': 'left', 'C': 'centre', 'R': 'right'}
-pct = lambda v: '>99%' if v > 0.995 else f'{v:.0%}'
+pct = lambda v: '>99%' if v > 0.995 else '<1%' if v < 0.005 else f'{v:.0%}'
 zone_name = lambda z: 'none' if z == 'none' else f'{z} ({ROW[z[0]]}-{COL[z[1]]})'
 
 
@@ -73,15 +74,24 @@ def plate_map(geo, res, zone, true_zone):
     return fig
 
 
-def get_report(files, meta):
-    """Input A or B -> report text (None until one is given)."""
+def get_report(files, meta, blind):
+    """Input A or B -> report text (None until one is given). Blind mode numbers the runs instead of naming them."""
     mode = st.radio('Input', ['Pick a run', 'Upload an Icepak report'], horizontal=True, label_visibility='collapsed')
     if mode == 'Pick a run':
         order = {TEST: 0, TRAIN: 1}
         ids = sorted(files, key=lambda i: (order.get(status(i, meta), 2), i))
-        return pr.read_file(files[st.selectbox('Run', ids, format_func=lambda i: f'{i}: {status(i, meta)}')])
+        label = lambda i: (f'Run #{ids.index(i) + 1}' if blind else i) + f': {status(i, meta)}'
+        return pr.read_file(files[st.selectbox('Run', ids, format_func=label, key='run')])
     up = st.file_uploader('Icepak summary report', type=['txt', 'report'])
     return up.getvalue().decode('latin-1') if up else None
+
+
+def is_hidden(text, blind):
+    """True while blind mode hides the answer. Changing the run or the toggle hides it again."""
+    key = (hashlib.md5(text.encode()).hexdigest(), blind)
+    if st.session_state.get('shown_for') != key:
+        st.session_state.update(shown_for=key, revealed=False)
+    return blind and not st.session_state.revealed
 
 
 def read_run(text, plan):
@@ -119,7 +129,8 @@ def main():
     st.header('TempSentinel: cold-plate blockage diagnosis')
     M, results, plan, files, geo = load_all(); meta = M['meta']
     about(results)
-    text = get_report(files, meta)
+    blind = st.toggle('Blind mode', help='Hides the run ID and the true answer until you reveal them.')
+    text = get_report(files, meta, blind)
     if text is None: st.info('Upload a summary report to start.'); return
     try:
         rid, run, obj = read_run(text, plan)
@@ -127,8 +138,9 @@ def main():
         why = str(e) if isinstance(e, ValueError) else 'the title line or the inlet/outlet pressure is missing'
         st.error(f'This report cannot be used: {why}.'); return
     stat = status(rid, meta)
-    st.markdown(f'**Run {rid}: {stat}**')
-    if stat == TRAIN: st.warning(f'The model saw {rid} during training, so this is not a fair test of accuracy.')
+    hidden = is_hidden(text, blind); name = 'this run' if hidden else rid
+    st.markdown(f'**{"Hidden run" if hidden else "Run " + rid}: {stat}**')
+    if stat == TRAIN: st.warning(f'The model saw {name} during training, so this is not a fair test of accuracy.')
     outside = [k for k, (lo, hi) in meta['train_range'].items() if not 0.98 * lo <= run[k] <= 1.02 * hi]   # 2 % margin
     if outside: st.warning('Outside the range the model was trained on: ' + ', '.join(outside) + '. Treat the result with caution.')
 
@@ -158,14 +170,16 @@ def main():
     with right:
         st.subheader('Step 2: ML diagnosis')
         colour, word = ('#B3261E', 'BLOCKED') if blocked else ('#1B6E3C', 'CLEAN')
-        if blocked: lines = f'Zone <b>{zone_name(zmodel)}</b>, probability {pct(zp[zmodel])}<br>Severity <b>{sev:.2f}</b> (0 to 1)'
-        else: lines = f'Zone <b>none</b>, probability {zp["none"]:.0%}<br>Severity: not applicable'
+        (z1, p1), (z2, p2) = zp.sort_values(ascending=False).head(2).items()      # z1 is always the zone model's prediction
+        lines = (f'Zone: <b>{zone_name(z1)}</b> {pct(p1)}<div style="font-size:17px;opacity:0.9">2nd guess: {zone_name(z2)} {pct(p2)}</div>'
+                 + (f'Severity: <b>{sev:.2f}</b> (0 to 1)' if blocked else 'Severity: not applicable'))
         st.markdown(f'<div style="background:{colour};color:white;border-radius:10px;padding:16px 24px;margin-bottom:12px"><div style="font-size:44px;font-weight:700;line-height:1.2">{word}</div>'
                     f'<div style="font-size:15px;margin-bottom:6px">Blockage probability {pct(pb)}</div><div style="font-size:21px">{lines}</div></div>', unsafe_allow_html=True)
         if blocked != (zmodel != 'none'):
             st.warning(f'The two models disagree: detection says {word.lower()}, the zone model says {zone_name(zmodel)} ({zp[zmodel]:.0%}).')
-        st.caption('Most likely zones: ' + ', '.join(f'{z} {pct(v)}' for z, v in zp.sort_values(ascending=False).head(3).items()))
-        if true:
+        if hidden:
+            st.button('Reveal answer', type='primary', on_click=lambda: st.session_state.update(revealed=True))
+        elif true:
             tb, tz, ts = true['blocked'] == '1', true['zone'], float(true['severity']); mark = lambda ok: '✓' if ok else '✗'
             rows = [('Status', word, 'BLOCKED' if tb else 'CLEAN', mark(blocked == tb)), ('Zone', zmodel, tz, mark(zmodel == tz)),
                     ('Severity', f'{sev:.2f}' if blocked else 'n/a', f'{ts:.2f}' if tb else 'n/a', mark(blocked == tb and (not tb or abs(sev - ts) <= 0.1)))]
@@ -173,7 +187,7 @@ def main():
             st.caption('True values come from the run plan and are not given to the model. Severity counts as a match within ±0.10.')
     with plate:
         st.subheader('Plate map (top view)')
-        st.pyplot(plate_map(geo, p['residual'].iloc[0][meta['sensors']].tolist(), zmodel, true['zone'] if true else None))
+        st.pyplot(plate_map(geo, p['residual'].iloc[0][meta['sensors']].tolist(), zmodel, true['zone'] if true and not hidden else None))
 
 
 main()

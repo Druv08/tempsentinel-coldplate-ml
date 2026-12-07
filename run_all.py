@@ -8,7 +8,7 @@ import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PY = os.path.join(ROOT, '.venv', 'Scripts' if os.name == 'nt' else 'bin', 'python.exe' if os.name == 'nt' else 'python')
-STEPS = ['parse_reports', 'train_eval', 'verification', 'extra_experiments', 'fig_physics', 'fig_ml']
+STEPS = ['parse_reports', 'train_eval', 'verification', 'extra_experiments', 'analytical_checks', 'fig_physics', 'fig_ml']
 
 
 def main():

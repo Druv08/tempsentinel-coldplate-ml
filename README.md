@@ -43,6 +43,7 @@ experiment, where the fit is underdetermined). The absolute pressure drop is not
 |---|---|
 | `layout` | Fin pocket with zones, sensors, inlet and outlet |
 | `dp_rise_vs_severity` | Pressure-drop rise against blockage severity |
+| `dp_vs_flow` | Pressure drop against flow for clean runs |
 | `sensor_response_map` | Mean sensor residual for each blocked zone |
 | `raw_vs_physics` | Raw features against physics-informed features |
 | `confusion_test`, `confusion_cv` | Zone confusion matrices |
@@ -51,7 +52,7 @@ experiment, where the fit is underdetermined). The absolute pressure drop is not
 | `noise_robustness` | Accuracy against sensor noise, with and without noise-augmented training |
 
 ### Tables (LaTeX, `results/tables/`)
-`verification`, `ml_results`, `flow_extrapolation`, `detection_rate`
+`verification`, `ml_results`, `flow_extrapolation`, `detection_rate`, `analytical_checks`
 
 ## Demo
 Pick a run or upload an Icepak summary report; the app says whether the plate is blocked, where, and how badly.
@@ -83,6 +84,7 @@ Steps, in order (each can also be run alone with the `.venv` Python):
 | `src/train_eval.py` | `results/ml_results.json` |
 | `src/verification.py` | `results/tables/verification.tex` |
 | `src/extra_experiments.py` | `results/extra_experiments.json`, `results/*.csv`, remaining `results/tables/*.tex` |
+| `src/analytical_checks.py` | `results/analytical_checks.md`, `results/tables/analytical_checks.tex`, `dp_vs_flow` figure |
 | `src/fig_physics.py` | physics figures |
 | `src/fig_ml.py` | ML figures |
 

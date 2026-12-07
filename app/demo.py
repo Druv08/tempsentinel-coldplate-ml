@@ -81,7 +81,11 @@ def get_report(files, meta, blind):
         order = {TEST: 0, TRAIN: 1}
         ids = sorted(files, key=lambda i: (order.get(status(i, meta), 2), i))
         label = lambda i: (f'Run #{ids.index(i) + 1}' if blind else i) + f': {status(i, meta)}'
-        return pr.read_file(files[st.selectbox('Run', ids, format_func=label, key='run')])
+        # Streamlit resets a selectbox when its labels change, so each mode has its own widget that starts at the last pick
+        key = f'run_blind_{blind}'
+        if key not in st.session_state: st.session_state[key] = st.session_state.get('picked', ids[0])
+        st.session_state.picked = st.selectbox('Run', ids, format_func=label, key=key)
+        return pr.read_file(files[st.session_state.picked])
     up = st.file_uploader('Icepak summary report', type=['txt', 'report'])
     return up.getvalue().decode('latin-1') if up else None
 
@@ -125,7 +129,8 @@ def about(results):
 
 def main():
     st.set_page_config(page_title='TempSentinel', layout='wide')
-    st.markdown('<style>.block-container {padding-top: 1.5rem; padding-bottom: 1rem}</style>', unsafe_allow_html=True)   # fit one screen
+    st.markdown('<style>.block-container {padding: 1.5rem 2.5rem 1rem}'
+                '[data-testid="stHorizontalBlock"] {flex-wrap: wrap} [data-testid="stColumn"] {min-width: 310px}</style>', unsafe_allow_html=True)   # fit one screen; stack panels when narrow
     st.header('TempSentinel: cold-plate blockage diagnosis')
     M, results, plan, files, geo = load_all(); meta = M['meta']
     about(results)
@@ -150,9 +155,11 @@ def main():
     true = plan.get(rid)
 
     st.subheader('Inputs')
-    for c, (n, v) in zip(st.columns(6), [('GPU power', f'{run["GPU_W"]:.1f} W'), ('HBM7 power', f'{run["HBM7_W"]:.1f} W'), ('HBM8 power', f'{run["HBM8_W"]:.1f} W'),
-                                         ('Flow (L/min)', f'{run["flow_lpm"]:.3f}'), ('Inlet pressure', f'{obj["Inlet_P"]["mean"]:.0f} Pa'), ('Outlet pressure', f'{obj["Outlet_P"]["mean"]:.1f} Pa')]):
-        c.metric(n, v)
+    values = [('GPU power', f'{run["GPU_W"]:.1f} W'), ('HBM7 power', f'{run["HBM7_W"]:.1f} W'), ('HBM8 power', f'{run["HBM8_W"]:.1f} W'),
+              ('Flow (L/min)', f'{run["flow_lpm"]:.3f}'), ('Inlet pressure', f'{obj["Inlet_P"]["mean"]:.0f} Pa'), ('Outlet pressure', f'{obj["Outlet_P"]["mean"]:.1f} Pa')]
+    cells = ''.join(f'<div><div style="font-size:14px;opacity:0.75">{n}</div><div style="font-size:28px;white-space:nowrap">{v}</div></div>' for n, v in values)
+    # wraps onto more rows in a narrow window instead of cutting numbers off
+    st.markdown(f'<div class="ts-in" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px 16px;margin-bottom:12px">{cells}</div>', unsafe_allow_html=True)
 
     left, right, plate = st.columns([1, 1.05, 1.25], gap='medium')
     with left:

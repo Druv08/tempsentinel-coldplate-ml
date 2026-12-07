@@ -1,0 +1,9 @@
+direction,n_train,n_clean_train,n_test,n_clean_test,features,split,detect_bacc,zone_acc,sev_mae
+low to high,46,5,30,9,raw,extrapolation,0.6429,0.3333,0.0842
+low to high,46,5,30,9,raw,random control,0.6765,0.47,0.093
+low to high,46,5,30,9,residual,extrapolation,0.7619,0.7333,0.0449
+low to high,46,5,30,9,residual,random control,0.7668,0.7627,0.0814
+high to low,30,9,46,5,raw,extrapolation,0.5659,0.1739,0.1041
+high to low,30,9,46,5,raw,random control,0.7182,0.3304,0.113
+high to low,30,9,46,5,residual,extrapolation,0.8537,0.6304,0.0869
+high to low,30,9,46,5,residual,random control,0.8905,0.7139,0.0959

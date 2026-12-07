@@ -1,0 +1,14 @@
+features,metric,value,lo,hi,exact_lo,exact_hi
+raw,detect_acc,0.7222,0.5,0.8889,0.4652,0.9031
+raw,detect_bacc,0.7462,0.5077,0.9231,,
+raw,zone_acc,0.5,0.2778,0.7222,0.2602,0.7398
+raw,sev_mae,0.0556,0.0396,0.0736,,
+raw,sev_r2,0.8798,0.5201,0.9505,,
+residual,detect_acc,0.9444,0.8333,1.0,0.7271,0.9986
+residual,detect_bacc,0.9615,0.8846,1.0,,
+residual,zone_acc,0.9444,0.8333,1.0,0.7271,0.9986
+residual,sev_mae,0.0402,0.0262,0.0542,,
+residual,sev_r2,0.9327,0.7289,0.9734,,
+residual minus raw (paired),detect_bacc,0.2154,0.0385,0.4538,,
+residual minus raw (paired),zone_acc,0.4444,0.1667,0.7222,,
+residual minus raw (paired),sev_mae,-0.0154,-0.0279,-0.0011,,

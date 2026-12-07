@@ -1,0 +1,21 @@
+Summary report for TS_V4_300iter (V4_300iter | Iteration check: 300 iterations | Q 0.5625 Lpm | GPU 277.2 W HBM7 48 W HBM8 48 W)
+Solution id TS_V4_300iter00
+Sat Nov 28 15:50:05 +0530 2026
+
+
+Object,Section,Sides,Value,Min,Max,Mean,Stdev,Area/volume,Mesh
+GPU2,All,All,Temperature (C),46.0935 ,95.5199 ,66.2652 ,14.4882 ,0.0008374 m2,Full
+HBM7,All,All,Temperature (C),63.2181 ,75.923 ,71.1897 ,0.798857 ,0.0002708 m2,Full
+HBM8,All,All,Temperature (C),54.7393 ,74.6396 ,66.6798 ,2.31389 ,0.0002708 m2,Full
+Inlet,All,All,Pressure (N/m2),3511.5 ,3528.39 ,3514.96 ,3.11285 ,4.06125e-05 m2,Full
+Outlet,All,All,Pressure (N/m2),-1.56437 ,0.0903881 ,-0.178842 ,0.424581 ,0.000297825 m2,Full
+Outlet,All,All,Temperature (C),45 ,58.6709 ,49.3329 ,4.26688 ,0.000297825 m2,Full
+Sensor_1,All,All,Temperature (C),62.2319 ,65.16 ,63.6301 ,0.444885 ,4e-06 m2,Full
+Sensor_2,All,All,Temperature (C),52.9787 ,56.5239 ,54.6858 ,0.673066 ,4e-06 m2,Full
+Sensor_3,All,All,Temperature (C),46.2249 ,46.6584 ,46.4305 ,0.0769907 ,4e-06 m2,Full
+Sensor_4,All,All,Temperature (C),59.4766 ,60.5117 ,59.9851 ,0.174767 ,4e-06 m2,Full
+Sensor_5,All,All,Temperature (C),55.8431 ,59.0822 ,57.4511 ,0.551336 ,4e-06 m2,Full
+Sensor_6,All,All,Temperature (C),48.8579 ,51.0699 ,49.8448 ,0.392711 ,4e-06 m2,Full
+Sensor_7,All,All,Temperature (C),65.0304 ,66.5117 ,65.8153 ,0.268848 ,4e-06 m2,Full
+Sensor_8,All,All,Temperature (C),63.4105 ,65.2132 ,64.3629 ,0.305292 ,4e-06 m2,Full
+Sensor_9,All,All,Temperature (C),57.5392 ,59.8699 ,58.7688 ,0.402869 ,4e-06 m2,Full

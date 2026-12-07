@@ -1,0 +1,21 @@
+Summary report for TS_V1_pilot_medium (V1_pilot_medium | Pilot + medium mesh (nominal, clean) | Q 0.5625 Lpm | GPU 277.2 W HBM7 48 W HBM8 48 W)
+Solution id TS_V1_pilot_medium00
+Fri Nov 27 14:51:50 +0530 2026
+
+
+Object,Section,Sides,Value,Min,Max,Mean,Stdev,Area/volume,Mesh
+GPU2,All,All,Temperature (C),46.091 ,95.5191 ,66.2609 ,14.4885 ,0.0008374 m2,Full
+HBM7,All,All,Temperature (C),63.2024 ,75.9011 ,71.1264 ,0.79473 ,0.0002708 m2,Full
+HBM8,All,All,Temperature (C),54.7181 ,74.6171 ,66.6146 ,2.305 ,0.0002708 m2,Full
+Inlet,All,All,Pressure (N/m2),3511.45 ,3528.34 ,3514.91 ,3.11273 ,4.06125e-05 m2,Full
+Outlet,All,All,Pressure (N/m2),-1.54785 ,0.0402237 ,-0.224131 ,0.420886 ,0.000297825 m2,Full
+Outlet,All,All,Temperature (C),45 ,58.2715 ,49.328 ,4.45963 ,0.000297825 m2,Full
+Sensor_1,All,All,Temperature (C),62.2312 ,65.1593 ,63.6294 ,0.444877 ,4e-06 m2,Full
+Sensor_2,All,All,Temperature (C),52.9779 ,56.5229 ,54.6849 ,0.673057 ,4e-06 m2,Full
+Sensor_3,All,All,Temperature (C),46.2227 ,46.6562 ,46.4283 ,0.0769912 ,4e-06 m2,Full
+Sensor_4,All,All,Temperature (C),59.4723 ,60.5081 ,59.9811 ,0.174841 ,4e-06 m2,Full
+Sensor_5,All,All,Temperature (C),55.8391 ,59.0767 ,57.4464 ,0.55103 ,4e-06 m2,Full
+Sensor_6,All,All,Temperature (C),48.8519 ,51.0628 ,49.8383 ,0.392491 ,4e-06 m2,Full
+Sensor_7,All,All,Temperature (C),64.9872 ,66.4552 ,65.7655 ,0.26596 ,4e-06 m2,Full
+Sensor_8,All,All,Temperature (C),63.3575 ,65.1461 ,64.3027 ,0.302343 ,4e-06 m2,Full
+Sensor_9,All,All,Temperature (C),57.493 ,59.8109 ,58.7161 ,0.400255 ,4e-06 m2,Full

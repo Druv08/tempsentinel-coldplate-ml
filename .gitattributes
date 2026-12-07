@@ -1,0 +1,5 @@
+* text=auto
+# raw CFD reports: never convert line endings
+data/raw_reports/** -text
+*.png binary
+*.pdf binary

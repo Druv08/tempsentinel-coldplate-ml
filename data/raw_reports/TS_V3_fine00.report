@@ -1,0 +1,21 @@
+Summary report for TS_V3_fine (V3_fine | Mesh study: fine | Q 0.5625 Lpm | GPU 277.2 W HBM7 48 W HBM8 48 W)
+Solution id TS_V3_fine00
+Fri Nov 27 16:32:37 +0530 2026
+
+
+Object,Section,Sides,Value,Min,Max,Mean,Stdev,Area/volume,Mesh
+GPU2,All,All,Temperature (C),46.0824 ,95.4045 ,66.219 ,14.4668 ,0.0008374 m2,Full
+HBM7,All,All,Temperature (C),63.6606 ,75.4507 ,71.5358 ,0.8105 ,0.0002708 m2,Full
+HBM8,All,All,Temperature (C),55.1 ,74.3608 ,66.9712 ,2.34316 ,0.0002708 m2,Full
+Inlet,All,All,Pressure (N/m2),3739.72 ,3758.07 ,3743.38 ,3.15257 ,4.06125e-05 m2,Full
+Outlet,All,All,Pressure (N/m2),-1.41309 ,0.0358026 ,-0.177381 ,0.405844 ,0.000297825 m2,Full
+Outlet,All,All,Temperature (C),45 ,60.7572 ,52.3322 ,5.19044 ,0.000297825 m2,Full
+Sensor_1,All,All,Temperature (C),62.0664 ,65.0551 ,63.494 ,0.444699 ,4e-06 m2,Full
+Sensor_2,All,All,Temperature (C),52.9098 ,56.4331 ,54.6029 ,0.668888 ,4e-06 m2,Full
+Sensor_3,All,All,Temperature (C),46.2048 ,46.6374 ,46.4096 ,0.07683 ,4e-06 m2,Full
+Sensor_4,All,All,Temperature (C),59.4427 ,60.4668 ,59.946 ,0.173226 ,4e-06 m2,Full
+Sensor_5,All,All,Temperature (C),55.7768 ,59.0457 ,57.3974 ,0.556642 ,4e-06 m2,Full
+Sensor_6,All,All,Temperature (C),48.8263 ,51.0605 ,49.8216 ,0.396445 ,4e-06 m2,Full
+Sensor_7,All,All,Temperature (C),65.2983 ,66.8748 ,66.1321 ,0.291745 ,4e-06 m2,Full
+Sensor_8,All,All,Temperature (C),63.6676 ,65.5547 ,64.6635 ,0.32448 ,4e-06 m2,Full
+Sensor_9,All,All,Temperature (C),57.7453 ,60.1624 ,59.0203 ,0.422408 ,4e-06 m2,Full

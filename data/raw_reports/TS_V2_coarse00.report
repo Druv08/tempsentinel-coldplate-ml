@@ -1,0 +1,21 @@
+Summary report for TS_V2_coarse (V2_coarse | Mesh study: coarse | Q 0.5625 Lpm | GPU 277.2 W HBM7 48 W HBM8 48 W)
+Solution id TS_V2_coarse00
+Fri Nov 27 15:22:00 +0530 2026
+
+
+Object,Section,Sides,Value,Min,Max,Mean,Stdev,Area/volume,Mesh
+GPU2,All,All,Temperature (C),46.1712 ,96.0207 ,66.507 ,14.6062 ,0.0008374 m2,Full
+HBM7,All,All,Temperature (C),63.5159 ,74.8164 ,71.0965 ,0.775064 ,0.0002708 m2,Full
+HBM8,All,All,Temperature (C),55.0827 ,73.2801 ,66.5923 ,2.28748 ,0.0002708 m2,Full
+Inlet,All,All,Pressure (N/m2),3229.71 ,3242.9 ,3231.91 ,2.39202 ,4.06125e-05 m2,Full
+Outlet,All,All,Pressure (N/m2),-1.27459 ,0.0834279 ,-0.120014 ,0.312762 ,0.000297825 m2,Full
+Outlet,All,All,Temperature (C),45 ,58.6657 ,49.3025 ,4.35224 ,0.000297825 m2,Full
+Sensor_1,All,All,Temperature (C),62.7554 ,65.5747 ,64.1114 ,0.434809 ,4e-06 m2,Full
+Sensor_2,All,All,Temperature (C),53.2704 ,56.7934 ,54.9748 ,0.674912 ,4e-06 m2,Full
+Sensor_3,All,All,Temperature (C),46.3209 ,46.7655 ,46.5326 ,0.0808051 ,4e-06 m2,Full
+Sensor_4,All,All,Temperature (C),59.6997 ,60.7629 ,60.2311 ,0.176163 ,4e-06 m2,Full
+Sensor_5,All,All,Temperature (C),56.1195 ,59.2237 ,57.6632 ,0.537951 ,4e-06 m2,Full
+Sensor_6,All,All,Temperature (C),49.0199 ,51.1556 ,49.9789 ,0.38628 ,4e-06 m2,Full
+Sensor_7,All,All,Temperature (C),64.9757 ,66.3894 ,65.7178 ,0.256614 ,4e-06 m2,Full
+Sensor_8,All,All,Temperature (C),63.3263 ,65.0628 ,64.2367 ,0.294313 ,4e-06 m2,Full
+Sensor_9,All,All,Temperature (C),57.4822 ,59.744 ,58.6678 ,0.391619 ,4e-06 m2,Full

@@ -1,0 +1,21 @@
+Summary report for TS_D031 (D031 | zone none sev 0.00 | Q 0.696 Lpm | GPU 245.2 W HBM7 51.4 W HBM8 51.5 W)
+Solution id TS_D03100
+Sun Nov 15 15:36:25 +0530 2026
+
+
+Object,Section,Sides,Value,Min,Max,Mean,Stdev,Area/volume,Mesh
+GPU2,All,All,Temperature (C),45.8278 ,88.5037 ,63.0155 ,12.5413 ,0.0008374 m2,Full
+HBM7,All,All,Temperature (C),60.1595 ,72.4098 ,68.5663 ,0.819528 ,0.0002708 m2,Full
+HBM8,All,All,Temperature (C),53.6774 ,71.4224 ,65.0306 ,1.99023 ,0.0002708 m2,Full
+Inlet,All,All,Pressure (N/m2),4408.85 ,4432.38 ,4413.85 ,4.53731 ,4.06125e-05 m2,Full
+Outlet,All,All,Pressure (N/m2),-2.17804 ,0.271029 ,-0.409849 ,0.669519 ,0.000297825 m2,Full
+Outlet,All,All,Temperature (C),45 ,55.6981 ,48.9711 ,3.467 ,0.000297825 m2,Full
+Sensor_1,All,All,Temperature (C),59.1031 ,61.6909 ,60.3388 ,0.392318 ,4e-06 m2,Full
+Sensor_2,All,All,Temperature (C),51.4795 ,54.4728 ,52.9141 ,0.570282 ,4e-06 m2,Full
+Sensor_3,All,All,Temperature (C),45.9158 ,46.2528 ,46.0751 ,0.0595174 ,4e-06 m2,Full
+Sensor_4,All,All,Temperature (C),56.2685 ,57.2341 ,56.7424 ,0.162183 ,4e-06 m2,Full
+Sensor_5,All,All,Temperature (C),53.6495 ,56.3809 ,55.0017 ,0.463002 ,4e-06 m2,Full
+Sensor_6,All,All,Temperature (C),48.0598 ,49.9489 ,48.8983 ,0.334319 ,4e-06 m2,Full
+Sensor_7,All,All,Temperature (C),61.8148 ,63.4209 ,62.6619 ,0.29164 ,4e-06 m2,Full
+Sensor_8,All,All,Temperature (C),60.7453 ,62.5261 ,61.6854 ,0.304288 ,4e-06 m2,Full
+Sensor_9,All,All,Temperature (C),55.8922 ,58.131 ,57.073 ,0.382309 ,4e-06 m2,Full

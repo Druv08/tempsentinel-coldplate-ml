@@ -1,0 +1,12 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+address = "localhost"            # local only: no network access, no public-IP lookup
+showEmailPrompt = false
+
+[theme]
+base = "light"
+
+[client]
+toolbarMode = "minimal"

@@ -3,3 +3,4 @@
 data/raw_reports/** -text
 *.png binary
 *.pdf binary
+*.joblib binary

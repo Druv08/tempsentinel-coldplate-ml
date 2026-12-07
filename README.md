@@ -11,6 +11,7 @@ physics-informed machine learning trained on Ansys Icepak CFD simulations.
 | `data/run_plan.csv` | Planned inputs of all 100 runs (blockage zone, severity, flow, powers, train/test split) |
 | `data/processed/` | `all_runs.csv`, created by `src/parse_reports.py` |
 | `src/` | Report parsing, model training, experiments and figures |
+| `app/`, `models/`, `tests/` | Demo app, its saved models and their check |
 | `run_all.py` | Reruns everything |
 | `generator/` | Scripts that generated the Icepak input files (base model not included) |
 | `figures/`, `results/` | Outputs |
@@ -51,6 +52,20 @@ experiment, where the fit is underdetermined). The absolute pressure drop is not
 
 ### Tables (LaTeX, `results/tables/`)
 `verification`, `ml_results`, `flow_extrapolation`, `detection_rate`
+
+## Demo
+Pick a run or upload an Icepak summary report; the app says whether the plate is blocked, where, and how badly.
+It runs offline on the saved models in `models/`:
+```bash
+py -3.13 -m pip install -r requirements.txt     # once
+py -3.13 -m streamlit run app/demo.py           # run from the repository root
+```
+(macOS/Linux: use `python` in place of `py -3.13`.)
+
+![Demo app showing hidden test run D013](figures/demo_screenshot.png)
+
+The models are refitted and checked against `results/ml_results.json` by `src/export_models.py`;
+`python tests/test_demo_predictions.py` rechecks all 18 test runs.
 
 ## Reproduce everything
 Needs Python 3.12 or newer. One command creates `.venv`, installs the pinned libraries and

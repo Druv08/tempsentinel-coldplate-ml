@@ -34,7 +34,7 @@ def noise_curve(tr, te_df, sigma):
         X[len(tr):, :ns] += rng.normal(0, 1, (len(X) - len(tr), ns)) * sigma
     y, m = tr.iloc[rep], te.models()
     b, tb = y.blocked.values == 1, te_df.blocked.values == 1
-    m['sev'].set_params(n_jobs=-1)
+    m["sev"].set_params(n_jobs=-1)          # threads change only the last float digits, hence round(8) below
     m['det'].fit(X, y.blocked.values); m['zone'].fit(X, y.zone.values); m['sev'].fit(X[b], y.severity.values[b])
     rows = []
     for s in NOISE:
@@ -55,12 +55,12 @@ def noise_experiment():
     for tag, sig in [('standard', None), ('copies_no_noise', 0.0)] + [(f'aug_{s}', s) for s in TRAIN_SIGMAS]:
         cv = sum(noise_curve(tr.iloc[a].reset_index(drop=True), tr.iloc[h].reset_index(drop=True), sig) for a, h in te.folds(tr)) / 5
         t = noise_curve(tr, te.test, sig)
-        score[tag] = float((cv.detect_bacc + cv.zone_acc).mean())
+        score[tag] = round(float((cv.detect_bacc + cv.zone_acc).mean()), 8)
         curves += [dict(model=tag, noise_C=s, **{'cv_' + k: cv.loc[s, k] for k in KEYS}, **{'test_' + k: t.loc[s, k] for k in KEYS}) for s in NOISE]
     sel = max(TRAIN_SIGMAS, key=lambda s: score[f'aug_{s}'])   # CV only
     df = pd.DataFrame(curves); df.round(4).to_csv(os.path.join(RESULTS, 'noise_augmentation.csv'), index=False)
     print('\n1. Noise augmentation (training noise chosen by CV:', sel, 'degC)\n', df.round(3).to_string(index=False))
-    return dict(curves=df.to_dict('records'), selected_sigma=sel, cv_selection_score=score)
+    return dict(curves=df.round(8).to_dict('records'), selected_sigma=sel, cv_selection_score=score)
 
 
 # ---------- 2. flow extrapolation ----------

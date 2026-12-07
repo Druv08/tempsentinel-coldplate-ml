@@ -18,6 +18,9 @@ def main():
         subprocess.run([sys.executable, '-m', 'venv', os.path.join(ROOT, '.venv')], check=True)
     subprocess.run([PY, '-m', 'pip', 'install', '-q', '--disable-pip-version-check', '-r', os.path.join(ROOT, 'requirements.txt')], check=True)
     for s in STEPS:
+        if s == 'analytical_checks' and not os.environ.get('TEMPSENTINEL_MODEL_PARAMS', '').strip():
+            print('===== src/analytical_checks.py SKIPPED: TEMPSENTINEL_MODEL_PARAMS is not set (private model file) =====', flush=True)
+            continue
         print(f'\n===== src/{s}.py =====', flush=True)
         t = time.time()
         subprocess.run([PY, os.path.join(ROOT, 'src', s + '.py')], check=True, cwd=ROOT, env={**os.environ, 'PYTHONUTF8': '1'})

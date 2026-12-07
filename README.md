@@ -34,6 +34,7 @@ The intervals are bootstrap intervals. With 18 test runs they are wide: the exac
 - **Sensor noise:** at 0.25 °C, noise-augmented training raises zone accuracy from 0.67 to 0.85 (CV) and 0.75 to 0.89 (test).
 - **Flow extrapolation** across 0.65 L/min: zone accuracy 0.63–0.73, against 0.17–0.33 for raw features.
 - **Mesh:** medium to fine changes GPU Tmax by 0.11 °C and sensors by at most 0.37 °C, but the pressure drop by 6.5 %.
+  Extrapolation puts the mesh-free clean pressure drop about 12 % above the medium mesh (GCI 17 %); see `results/analytical_checks.md`.
 
 Limitations: only 14 clean training runs support the 7-coefficient clean-plate model (5 in the low-to-high flow
 experiment, where the fit is underdetermined). The absolute pressure drop is not mesh-independent. All data are simulated.
@@ -52,7 +53,7 @@ experiment, where the fit is underdetermined). The absolute pressure drop is not
 | `noise_robustness` | Accuracy against sensor noise, with and without noise-augmented training |
 
 ### Tables (LaTeX, `results/tables/`)
-`verification`, `ml_results`, `flow_extrapolation`, `detection_rate`, `analytical_checks`
+`verification`, `ml_results`, `flow_extrapolation`, `detection_rate`, `analytical_checks`, `mesh_convergence`
 
 ## Demo
 Pick a run or upload an Icepak summary report; the app says whether the plate is blocked, where, and how badly.
@@ -84,7 +85,7 @@ Steps, in order (each can also be run alone with the `.venv` Python):
 | `src/train_eval.py` | `results/ml_results.json` |
 | `src/verification.py` | `results/tables/verification.tex` |
 | `src/extra_experiments.py` | `results/extra_experiments.json`, `results/*.csv`, remaining `results/tables/*.tex` |
-| `src/analytical_checks.py` | `results/analytical_checks.md`, `results/tables/analytical_checks.tex`, `dp_vs_flow` figure |
+| `src/analytical_checks.py` | `results/analytical_checks.md`, `results/tables/analytical_checks.tex`, `results/tables/mesh_convergence.tex`, `dp_vs_flow` figure |
 | `src/fig_physics.py` | physics figures |
 | `src/fig_ml.py` | ML figures |
 
@@ -101,4 +102,6 @@ detection scores (the linear model is unaffected).
 
 ## Note
 The base cold-plate geometry (ASME competition design) is not included; the generator scripts
-need it to rebuild the Icepak input files.
+need it to rebuild the Icepak input files. `src/analytical_checks.py` also needs a
+private parameter file: set `TEMPSENTINEL_MODEL_PARAMS` to its path. Without it, `run_all.py` skips that step and keeps the
+committed results.

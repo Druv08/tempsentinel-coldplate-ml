@@ -130,7 +130,7 @@ def about(results):
 def main():
     st.set_page_config(page_title='TempSentinel', layout='wide')
     st.markdown('<style>.block-container {padding: 1.5rem 2.5rem 1rem}'
-                '[data-testid="stHorizontalBlock"] {flex-wrap: wrap} [data-testid="stColumn"] {min-width: 265px}</style>', unsafe_allow_html=True)   # fit one screen; stack panels when narrow
+                '[data-testid="stHorizontalBlock"] {flex-wrap: wrap} [data-testid="stColumn"] {min-width: 265px} [data-testid="stTable"] :is(td, th) {padding: 5px !important} [data-testid="stTable"] :is(td, th, p) {font-size: 14px !important}</style>', unsafe_allow_html=True)   # fit one screen; stack panels when narrow
     st.header('TempSentinel: cold-plate blockage diagnosis')
     M, results, plan, files, geo = load_all(); meta = M['meta']
     about(results)

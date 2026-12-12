@@ -1,0 +1,21 @@
+Summary report for TS_C04 (C04 | clean calibration | zone none sev 0.00 | Q 0.551 Lpm | GPU 245.2 W HBM7 31.6 W HBM8 52.1 W)
+Solution id TS_C0400
+Fri Dec 11 19:54:08 +0530 2026
+
+
+Object,Section,Sides,Value,Min,Max,Mean,Stdev,Area/volume,Mesh
+GPU2,All,All,Temperature (C),46.018 ,89.7894 ,63.8982 ,12.8129 ,0.0008374 m2,Full
+HBM7,All,All,Temperature (C),60.0866 ,71.352 ,65.9817 ,0.690096 ,0.0002708 m2,Full
+HBM8,All,All,Temperature (C),54.6474 ,72.3546 ,66.1623 ,1.86438 ,0.0002708 m2,Full
+Inlet,All,All,Pressure (N/m2),3437.17 ,3453.55 ,3440.51 ,3.00364 ,4.06125e-05 m2,Full
+Outlet,All,All,Pressure (N/m2),-1.49639 ,0.0392127 ,-0.207743 ,0.40216 ,0.000297825 m2,Full
+Outlet,All,All,Temperature (C),45 ,56.3956 ,48.9137 ,3.93341 ,0.000297825 m2,Full
+Sensor_1,All,All,Temperature (C),60.3467 ,62.9354 ,61.5826 ,0.393499 ,4e-06 m2,Full
+Sensor_2,All,All,Temperature (C),52.1216 ,55.2704 ,53.6384 ,0.59723 ,4e-06 m2,Full
+Sensor_3,All,All,Temperature (C),46.1363 ,46.5257 ,46.3211 ,0.069478 ,4e-06 m2,Full
+Sensor_4,All,All,Temperature (C),57.7865 ,58.7467 ,58.2584 ,0.159585 ,4e-06 m2,Full
+Sensor_5,All,All,Temperature (C),54.7137 ,57.5631 ,56.1325 ,0.485439 ,4e-06 m2,Full
+Sensor_6,All,All,Temperature (C),48.5932 ,50.6096 ,49.4951 ,0.359566 ,4e-06 m2,Full
+Sensor_7,All,All,Temperature (C),61.4817 ,62.5851 ,62.0665 ,0.198069 ,4e-06 m2,Full
+Sensor_8,All,All,Temperature (C),61.6436 ,62.8703 ,62.2974 ,0.221272 ,4e-06 m2,Full
+Sensor_9,All,All,Temperature (C),57.2688 ,59.5096 ,58.4547 ,0.383335 ,4e-06 m2,Full

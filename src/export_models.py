@@ -1,6 +1,6 @@
 """Refit the final (physics-informed, linear) models exactly as in train_eval.py and save them to models/.
 
-Exits with an error if the 18 hidden test runs do not reproduce results/ml_results.json."""
+Exits with an error if the hidden test runs do not reproduce results/ml_results.json."""
 import json
 import os
 import sys
@@ -34,7 +34,7 @@ def main():
         bad = predict.check_test(predict.load(), te.test, json.load(f))
     if bad:
         sys.exit('MISMATCH with results/ml_results.json:\n  ' + '\n  '.join(bad))
-    print('models/ saved; all 18 test runs reproduce results/ml_results.json')
+    print(f'models/ saved; all {len(te.test)} test runs reproduce results/ml_results.json')
 
 
 if __name__ == '__main__':

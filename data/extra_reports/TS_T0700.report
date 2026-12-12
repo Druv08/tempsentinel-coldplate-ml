@@ -1,0 +1,21 @@
+Summary report for TS_T07 (T07 | TIM-degraded blocked | zone MC sev 0.62 | Q 0.721 Lpm | GPU 252.3 W HBM7 42.4 W HBM8 59.6 W | TIM k 14.1)
+Solution id TS_T0700
+Fri Dec 11 17:43:51 +0530 2026
+
+
+Object,Section,Sides,Value,Min,Max,Mean,Stdev,Area/volume,Mesh
+GPU2,All,All,Temperature (C),45.9196 ,95.5376 ,66.5105 ,14.9432 ,0.0008374 m2,Full
+HBM7,All,All,Temperature (C),59.9024 ,75.4122 ,68.557 ,1.33801 ,0.0002708 m2,Full
+HBM8,All,All,Temperature (C),56.1431 ,76.4223 ,69.3431 ,2.37429 ,0.0002708 m2,Full
+Inlet,All,All,Pressure (N/m2),5366.37 ,5532.33 ,5441.19 ,56.8906 ,4.06125e-05 m2,Full
+Outlet,All,All,Pressure (N/m2),-2.82597 ,3.25444 ,-0.359419 ,0.808526 ,0.000297825 m2,Full
+Outlet,All,All,Temperature (C),45 ,57.0812 ,49.7417 ,3.58162 ,0.000297825 m2,Full
+Sensor_1,All,All,Temperature (C),58.7613 ,61.4335 ,60.0307 ,0.393956 ,4e-06 m2,Full
+Sensor_2,All,All,Temperature (C),52.6719 ,55.5323 ,54.0579 ,0.518427 ,4e-06 m2,Full
+Sensor_3,All,All,Temperature (C),45.9928 ,46.4149 ,46.1908 ,0.074348 ,4e-06 m2,Full
+Sensor_4,All,All,Temperature (C),55.7273 ,56.9888 ,56.3465 ,0.213988 ,4e-06 m2,Full
+Sensor_5,All,All,Temperature (C),56.6359 ,58.9789 ,57.814 ,0.413784 ,4e-06 m2,Full
+Sensor_6,All,All,Temperature (C),48.2655 ,50.2957 ,49.1771 ,0.364952 ,4e-06 m2,Full
+Sensor_7,All,All,Temperature (C),60.1799 ,61.918 ,61.0926 ,0.308655 ,4e-06 m2,Full
+Sensor_8,All,All,Temperature (C),62.8885 ,63.9937 ,63.4717 ,0.199021 ,4e-06 m2,Full
+Sensor_9,All,All,Temperature (C),56.4988 ,59.1095 ,57.8748 ,0.447985 ,4e-06 m2,Full

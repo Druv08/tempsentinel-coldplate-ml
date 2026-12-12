@@ -1,0 +1,15 @@
+id,kind,zone,severity,TIM_k,p_blocked,pred_blocked,pred_zone,pred_severity,expected,pass
+C02,clean calibration,none,0.0,20.0,0.207,0,none,,not blocked,True
+C03,clean calibration,none,0.0,20.0,0.197,0,none,,not blocked,True
+C04,clean calibration,none,0.0,20.0,0.162,0,none,,not blocked,True
+L01,mild blockage,UC,0.12,20.0,0.457,0,none,,detection-limit test,
+L02,mild blockage,MC,0.15,20.0,0.363,0,none,,detection-limit test,
+L03,mild blockage,UL,0.09,20.0,0.33,0,none,,detection-limit test,
+L04,mild blockage,MR,0.05,20.0,0.191,0,none,,detection-limit test,
+T01,"worn paste, clean",none,0.0,12.6,0.336,0,none,,not blocked,True
+T02,"worn paste, clean",none,0.0,13.4,0.296,0,none,,not blocked,True
+T03,"worn paste, clean",none,0.0,15.0,0.237,0,none,,not blocked,True
+T04,"worn paste, clean",none,0.0,17.3,0.225,0,none,,not blocked,True
+T06,worn paste + blockage,UC,0.61,17.6,1.0,1,UC,0.63,"blocked, correct zone",True
+T07,worn paste + blockage,MC,0.62,14.1,1.0,1,MC,0.647,"blocked, correct zone",True
+T08,worn paste + blockage,UL,0.35,14.7,0.829,1,UL,0.494,"blocked, correct zone",True

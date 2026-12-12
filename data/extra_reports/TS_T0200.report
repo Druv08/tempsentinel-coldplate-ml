@@ -1,0 +1,21 @@
+Summary report for TS_T02 (T02 | TIM-degraded clean | zone none sev 0.00 | Q 0.581 Lpm | GPU 248.2 W HBM7 35.2 W HBM8 37.5 W | TIM k 13.4)
+Solution id TS_T0200
+Fri Dec 11 17:38:51 +0530 2026
+
+
+Object,Section,Sides,Value,Min,Max,Mean,Stdev,Area/volume,Mesh
+GPU2,All,All,Temperature (C),45.9794 ,97.3091 ,66.8527 ,15.2885 ,0.0008374 m2,Full
+HBM7,All,All,Temperature (C),60.9118 ,73.8472 ,67.1895 ,0.721632 ,0.0002708 m2,Full
+HBM8,All,All,Temperature (C),53.8714 ,72.8001 ,63.8859 ,1.87669 ,0.0002708 m2,Full
+Inlet,All,All,Pressure (N/m2),3636.27 ,3654.05 ,3639.93 ,3.29908 ,4.06125e-05 m2,Full
+Outlet,All,All,Pressure (N/m2),-1.63234 ,0.0486962 ,-0.247174 ,0.453106 ,0.000297825 m2,Full
+Outlet,All,All,Temperature (C),45 ,56.0611 ,48.7509 ,3.68705 ,0.000297825 m2,Full
+Sensor_1,All,All,Temperature (C),60.1048 ,62.7098 ,61.3467 ,0.395553 ,4e-06 m2,Full
+Sensor_2,All,All,Temperature (C),52.0443 ,55.1107 ,53.5244 ,0.58066 ,4e-06 m2,Full
+Sensor_3,All,All,Temperature (C),46.0629 ,46.4595 ,46.251 ,0.0700519 ,4e-06 m2,Full
+Sensor_4,All,All,Temperature (C),57.5881 ,58.594 ,58.0812 ,0.166256 ,4e-06 m2,Full
+Sensor_5,All,All,Temperature (C),54.4987 ,57.2737 ,55.8805 ,0.467438 ,4e-06 m2,Full
+Sensor_6,All,All,Temperature (C),48.3094 ,50.2028 ,49.1586 ,0.33334 ,4e-06 m2,Full
+Sensor_7,All,All,Temperature (C),61.1979 ,62.269 ,61.7678 ,0.192195 ,4e-06 m2,Full
+Sensor_8,All,All,Temperature (C),59.8954 ,61.2479 ,60.6154 ,0.227099 ,4e-06 m2,Full
+Sensor_9,All,All,Temperature (C),55.0298 ,56.8842 ,56.0093 ,0.320076 ,4e-06 m2,Full

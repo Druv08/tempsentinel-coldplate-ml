@@ -1,0 +1,21 @@
+Summary report for TS_C03 (C03 | clean calibration | zone none sev 0.00 | Q 0.741 Lpm | GPU 273.5 W HBM7 45.8 W HBM8 31.0 W)
+Solution id TS_C0300
+Fri Dec 11 19:10:13 +0530 2026
+
+
+Object,Section,Sides,Value,Min,Max,Mean,Stdev,Area/volume,Mesh
+GPU2,All,All,Temperature (C),45.756 ,93.1561 ,64.5001 ,13.9131 ,0.0008374 m2,Full
+HBM7,All,All,Temperature (C),59.8363 ,71.9524 ,66.6405 ,0.799139 ,0.0002708 m2,Full
+HBM8,All,All,Temperature (C),51.59 ,69.2244 ,60.0626 ,2.02967 ,0.0002708 m2,Full
+Inlet,All,All,Pressure (N/m2),4712.83 ,4738.74 ,4718.4 ,5.06525 ,4.06125e-05 m2,Full
+Outlet,All,All,Pressure (N/m2),-2.43851 ,0.368356 ,-0.471506 ,0.75562 ,0.000297825 m2,Full
+Outlet,All,All,Temperature (C),45 ,55.5554 ,48.7598 ,3.3334 ,0.000297825 m2,Full
+Sensor_1,All,All,Temperature (C),60.3773 ,63.2609 ,61.7538 ,0.438191 ,4e-06 m2,Full
+Sensor_2,All,All,Temperature (C),52.0262 ,55.3127 ,53.5977 ,0.628614 ,4e-06 m2,Full
+Sensor_3,All,All,Temperature (C),45.8621 ,46.2222 ,46.0321 ,0.0632836 ,4e-06 m2,Full
+Sensor_4,All,All,Temperature (C),56.812 ,57.9747 ,57.3824 ,0.191574 ,4e-06 m2,Full
+Sensor_5,All,All,Temperature (C),54.0471 ,56.9057 ,55.4609 ,0.480322 ,4e-06 m2,Full
+Sensor_6,All,All,Temperature (C),47.8679 ,49.7867 ,48.7132 ,0.336097 ,4e-06 m2,Full
+Sensor_7,All,All,Temperature (C),60.9042 ,62.1984 ,61.5926 ,0.229484 ,4e-06 m2,Full
+Sensor_8,All,All,Temperature (C),58.5938 ,60.2665 ,59.4537 ,0.289068 ,4e-06 m2,Full
+Sensor_9,All,All,Temperature (C),53.2273 ,54.9029 ,54.1112 ,0.288662 ,4e-06 m2,Full

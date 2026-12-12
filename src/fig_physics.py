@@ -1,7 +1,7 @@
 """Physics figures: pressure-drop rise vs severity, sensor response map, cold-plate layout.
 
 Residuals come from the clean-plate model fitted on clean TRAINING runs only. The plots are
-descriptive and show all 94 completed runs; nothing is tuned from them."""
+descriptive and show all 100 dataset runs; nothing is tuned from them."""
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Rectangle

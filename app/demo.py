@@ -2,6 +2,7 @@
 
 Run from the repository root: py -3.13 -m streamlit run app/demo.py"""
 import ast
+import glob
 import hashlib
 import json
 import os
@@ -17,6 +18,7 @@ import parse_reports as pr
 import predict
 
 TEST, TRAIN, OTHER = 'TEST (never seen in training)', 'TRAIN (seen during training)', 'VERIFICATION (not used for training)'
+EXTRA = 'EXTRA CHECK (never seen in training)'
 ROW = {'U': 'upstream', 'M': 'middle', 'D': 'downstream'}
 COL = {'L': 'left', 'C': 'centre', 'R': 'right'}
 pct = lambda v: '>99%' if v > 0.995 else '<1%' if v < 0.005 else f'{v:.0%}'
@@ -25,10 +27,14 @@ zone_name = lambda z: 'none' if z == 'none' else f'{z} ({ROW[z[0]]}-{COL[z[1]]})
 
 @st.cache_resource
 def load_all():
-    """Saved models, published results, run plan, report list and plate geometry."""
+    """Saved models, published results, run plan plus extra-check truths, report list and plate geometry."""
     with open(os.path.join(ROOT, 'results', 'ml_results.json')) as f:
         results = json.load(f)
-    files = {pr.parse_text(pr.read_file(p))[0]: p for p in pr.report_files()}
+    extra = sorted(glob.glob(os.path.join(ROOT, 'data', 'extra_reports', '*.report')))
+    files = {pr.parse_text(pr.read_file(p))[0]: p for p in pr.report_files() + extra}
+    plan = pr.load_plan()
+    truth = pd.read_csv(os.path.join(ROOT, 'data', 'extra_checks.csv'), dtype=str)
+    plan.update({r['id']: dict(r) for _, r in truth.iterrows()})   # same fields as the run plan: blocked, zone, severity
     # Geometry constants are read (not imported) because the generator needs the unpublished base model to import.
     geo = {}
     with open(os.path.join(ROOT, 'generator', 'make_ds_lib.py')) as f:
@@ -38,12 +44,14 @@ def load_all():
                 pairs = zip(t.elts, v.elts) if isinstance(t, ast.Tuple) and isinstance(v, ast.Tuple) else [(t, v)]
                 for a, b in pairs:
                     if getattr(a, 'id', '') in ('XB', 'ZB', 'SX', 'SZ'): geo[a.id] = ast.literal_eval(b)
-    return predict.load(), results, pr.load_plan(), files, geo
+    M = predict.load(); M['meta']['extra_ids'] = list(truth.id)
+    return M, results, plan, files, geo
 
 
 def status(rid, meta):
     if rid in meta['test_ids']: return TEST
     if rid in meta['train_ids']: return TRAIN
+    if rid in meta.get('extra_ids', []): return EXTRA
     return OTHER if rid.startswith('V') else 'NEW (never seen in training)'
 
 
@@ -78,7 +86,7 @@ def get_report(files, meta, blind):
     """Input A or B -> report text (None until one is given). Blind mode numbers the runs instead of naming them."""
     mode = st.radio('Input', ['Pick a run', 'Upload an Icepak report'], horizontal=True, label_visibility='collapsed')
     if mode == 'Pick a run':
-        order = {TEST: 0, TRAIN: 1}
+        order = {TEST: 0, EXTRA: 1, TRAIN: 2}
         ids = sorted(files, key=lambda i: (order.get(status(i, meta), 2), i))
         label = lambda i: (f'Run #{ids.index(i) + 1}' if blind else i) + f': {status(i, meta)}'
         # Streamlit resets a selectbox when its labels change, so each mode has its own widget that starts at the last pick
@@ -105,7 +113,7 @@ def read_run(text, plan):
     missing = [f'Sensor_{k}' for k in range(1, 10) if f'Sensor_{k}_T' not in out]
     if missing: raise ValueError('no temperature for ' + ', '.join(missing))
     titled = pr.title_inputs(title)
-    if rid not in plan: return rid, dict(titled, **out), obj
+    if 'gpu_scale' not in plan.get(rid, {}): return rid, dict(titled, **out), obj   # not a planned dataset run
     exact = pr.plan_inputs(plan[rid])                        # title values are rounded; training used the plan values
     if any(abs(exact[k] - titled[k]) > (0.001 if k == 'flow_lpm' else 0.1) for k in exact):
         raise ValueError(f'its powers or flow do not match the run plan for {rid}')

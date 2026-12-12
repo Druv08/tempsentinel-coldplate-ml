@@ -1,4 +1,4 @@
-"""Saved models must reproduce the published predictions on all 18 hidden test runs.
+"""Saved models must reproduce the published predictions on all 20 hidden test runs.
 
 Run: python tests/test_demo_predictions.py"""
 import json
@@ -23,7 +23,7 @@ class DemoPredictions(unittest.TestCase):
     def test_split(self):
         self.assertEqual(self.M['meta']['test_ids'], list(te.test.id))
         self.assertEqual(self.M['meta']['train_ids'], list(te.train.id))
-        self.assertEqual((len(te.train), len(te.test)), (76, 18))
+        self.assertEqual((len(te.train), len(te.test)), (80, 20))
 
     def test_table_predictions(self):
         self.assertEqual(predict.check_test(self.M, te.test, self.saved), [])

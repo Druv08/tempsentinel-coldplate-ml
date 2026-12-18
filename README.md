@@ -67,7 +67,7 @@ experiment). The absolute pressure drop is not mesh-independent. All data are si
 | `noise_robustness` | Accuracy against sensor noise, with and without noise-augmented training |
 
 ### Tables (LaTeX, `results/tables/`)
-`verification`, `ml_results`, `flow_extrapolation`, `detection_rate`, `analytical_checks`, `mesh_convergence`
+`verification`, `ml_results`, `flow_extrapolation`, `detection_rate`, `analytical_checks`, `mesh_convergence`, `extra_checks`
 
 ## Demo
 Pick a run or upload an Icepak summary report; the app says whether the plate is blocked, where, and how badly.
@@ -97,6 +97,8 @@ Steps, in order (each can also be run alone with the `.venv` Python):
 |---|---|
 | `src/parse_reports.py` | `data/processed/all_runs.csv` |
 | `src/train_eval.py` | `results/ml_results.json` |
+| `src/export_models.py` | `models/` (saved models, checked against `results/ml_results.json`) |
+| `src/extra_checks.py` | `data/extra_checks.csv`, `results/extra_checks.csv`, `results/tables/extra_checks.tex` |
 | `src/verification.py` | `results/tables/verification.tex` |
 | `src/extra_experiments.py` | `results/extra_experiments.json`, `results/*.csv`, remaining `results/tables/*.tex` |
 | `src/analytical_checks.py` | `results/analytical_checks.md`, `results/tables/analytical_checks.tex`, `results/tables/mesh_convergence.tex`, `dp_vs_flow` figure |
